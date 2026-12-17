@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Understanding FBA vs FBM Costs: A Real Per-Unit Comparison</title>
+<meta name="description" content="A line-by-line cost comparison of Fulfillment by Amazon and merchant fulfilment in 2026, including storage, inbound placement, labels, packaging and labour — plus when FBM is genuinely cheaper." />
+<link rel="canonical" href="https://raylee123456.github.io/amazon-margin-calc/guides/fba-vs-fbm-costs.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Amazon Margin Calc" />
+<meta property="og:title" content="Understanding FBA vs FBM Costs" />
+<meta property="og:description" content="Where the real cost difference between FBA and merchant fulfilment sits once storage, labour, labels and conversion are counted." />
+<meta property="og:url" content="https://raylee123456.github.io/amazon-margin-calc/guides/fba-vs-fbm-costs.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- AdSense: insert the verification script and any ad unit snippet after approval. No publisher ID is configured yet. -->
+
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Understanding FBA vs FBM Costs: A Real Per-Unit Comparison",
+  "description": "A line-by-line cost comparison of Fulfillment by Amazon and merchant fulfilment in 2026.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "Amazon Margin Calc" },
+  "publisher": { "@type": "Organization", "name": "Amazon Margin Calc" },
+  "mainEntityOfPage": "https://raylee123456.github.io/amazon-margin-calc/guides/fba-vs-fbm-costs.html"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">📦</span> Amazon Margin Calc</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html" aria-current="page">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">Fulfillment</span>
+    <h1>Understanding FBA vs FBM Costs</h1>
+    <p class="lede">Most comparisons stop at the fulfillment fee. The honest comparison runs from the factory door to the refund, and includes the storage, labour and prep costs that sit on either side of it.</p>
+    <p class="meta-line">Updated 17 December 2026 · 10 min read</p>
+  </div>
+
+  <article class="content">
+
+    <div class="toc">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#stack">The full cost stack, side by side</a></li>
+        <li><a href="#fba">What FBA really costs per unit</a></li>
+        <li><a href="#fbm">What FBM really costs per unit</a></li>
+        <li><a href="#example">Worked example: a 1 lb product at $24.99</a></li>
+        <li><a href="#when">When FBM wins</a></li>
+        <li><a href="#hybrid">Hybrid models worth considering</a></li>
+        <li><a href="#decision">The decision checklist</a></li>
+      </ol>
+    </div>
+
+    <h2 id="stack">1. The full cost stack, side by side</h2>
+    <p>Both methods pay the referral fee, so ignore it in the comparison — it is identical either way and only muddies the numbers. What differs is everything after the sale.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cost</th><th>FBA</th><th>FBM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pick, pack and ship</td><td>Per-unit fulfillment fee by size tier, weight and price band, plus a 3.5% fuel and logistics surcharge</td><td>Carrier label + box + void fill + tape + your labour</td></tr>
+          <tr><td>Storage</td><td>Monthly per cubic foot, $0.78 standard / $2.40 in Q4 (2026)</td><td>Your own space, or a 3PL's storage and receiving fees</td></tr>
+          <tr><td>Inbound to the network</td><td>Freight to Amazon + inbound placement fee if you do not split shipments</td><td>Freight to your own warehouse — usually cheaper because one destination</td></tr>
+          <tr><td>Unit prep</td><td>FNSKU labels, poly bagging, bundling — you or a prep centre</td><td>Optional; no FNSKU needed for FBM</td></tr>
+          <tr><td>Peak season</td><td>Holiday peak fulfillment rates, 15 Oct – 14 Jan</td><td>Carrier peak surcharges, typically Oct – Jan</td></tr>
+          <tr><td>Returns</td><td>Returns processing fee on units above the category threshold; returns land back in the FC and may be unsellable</td><td>Return shipping cost, inspection time, restocking</td></tr>
+          <tr><td>Long-storage risk</td><td>Aged inventory surcharge from day 181; storage utilisation surcharge above 22 weeks of supply</td><td>None from Amazon; the risk is your own cash tied up</td></tr>
+          <tr><td>Customer service</td><td>Amazon handles it</td><td>You handle it, including A-to-z claims</td></tr>
+          <tr><td>Effect on conversion</td><td>Prime badge, fast delivery promise</td><td>Slower promise unless you run Seller Fulfilled Prime</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="fba">2. What FBA really costs per unit</h2>
+    <p>The fulfillment fee is the visible part. For a 12 oz large-standard item priced $10–$50, the 2026 rate card shows $4.60 per unit; add the 3.5% fuel and logistics surcharge that applies to US fulfillment fees and it is about $4.76. During holiday peak (15 Oct 2026 – 14 Jan 2027) the same unit is $4.89 on the card, about $5.06 with the surcharge.</p>
+
+    <p>Then the less obvious lines:</p>
+    <ul>
+      <li><strong>Storage.</strong> A 10 × 8 × 4 in box is 0.185 cubic feet. Hold 600 units and you are storing 111 cubic feet, which costs about $87 a month from January to September and about $266 a month in Q4. Per unit sold at 400 units a month, that is roughly $0.22 off-peak and $0.67 in peak.</li>
+      <li><strong>Inbound placement.</strong> Send everything to one fulfillment centre (minimal split) and Amazon charges per unit to redistribute it — roughly $0.14–$0.32 for small standard and $0.20–$1.90 for large standard by weight. Split to five or more locations yourself (Amazon-optimised) and the fee is zero, at the cost of more freight and more cartons.</li>
+      <li><strong>Prep.</strong> Poly bag and FNSKU label run $0.20–$0.50 per unit if a prep centre does it; a few cents if you do it yourself and value your time at zero, which you should not.</li>
+      <li><strong>Inbound freight.</strong> Sea freight to a US port, then drayage and trucking to the fulfillment centre, amortised over units. This is where the tariff and freight swings of the last two years bite hardest.</li>
+      <li><strong>Low-inventory and aged-inventory fees.</strong> Run lean and you pay the low-inventory-level fee ($0.32–$1.11 per unit for standard size when days of supply fall under 28 on both the 30- and 90-day measures). Run heavy and you pay aged inventory surcharges from day 181.</li>
+    </ul>
+
+    <div class="callout">
+      <strong class="callout-title">Rule of thumb</strong>
+      <p>For standard-size items under 2 lb, FBA's all-in cost lands around <strong>$5.00–$7.50 per unit</strong> once storage, placement, prep and inbound freight are included. Use that as the number to beat, not the fulfillment fee on the rate card.</p>
+    </div>
+
+    <h2 id="fbm">3. What FBM really costs per unit</h2>
+    <p>Merchant fulfilment looks cheap because the biggest cost — your time — is invisible. Price it honestly:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Line</th><th class="num">Typical cost</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Carrier label</td><td class="num">$5.50–$9.00</td><td>1 lb, residential, zone 4–6 with Amazon Buy Shipping or a 3PL rate</td></tr>
+          <tr><td>Box, void fill, tape, label</td><td class="num">$0.45–$0.90</td><td>Corrugated box prices move with pulp costs</td></tr>
+          <tr><td>Pick and pack labour</td><td class="num">$0.50–$1.00</td><td>2–3 minutes at $18–$22 an hour fully loaded</td></tr>
+          <tr><td>Postage funding and reconciliation</td><td class="num">$0.05–$0.15</td><td>Card float, wrong-weight recharges, lost parcels</td></tr>
+          <tr><td>Returns handling</td><td class="num">$0.30–$0.90</td><td>Inspection, repacking, sometimes a second label</td></tr>
+          <tr><td>Customer messages and claims</td><td class="num">$0.10–$0.30</td><td>Minutes per order, and A-to-z claim exposure</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Add those up for a 1 lb item and FBM lands around <strong>$7.00–$10.50 per unit</strong> — before the conversion penalty. That penalty is the part sellers most often forget: without the Prime badge and a two-day promise, a listing in the same search results typically converts worse, so you need more ad spend per sale at the same ACoS target or you sell less at the same price.</p>
+
+    <p>Against that, FBM has real advantages: no storage fee, no placement fee, no aged-inventory risk, no FNSKU prep, immediate control of packaging (a branded unboxing experience), the ability to include inserts and samples, and the freedom to ship the same stock to Walmart, eBay, Etsy or your own store.</p>
+
+    <h2 id="example">4. Worked example: a 1 lb product at $24.99</h2>
+    <p>400 units a month, 10 × 8 × 4 in box, $7.00 landed cost, sold at $24.99 in Home &amp; Kitchen (15% referral). The referral fee is $3.75 either way, so compare only what is below the payout line.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Line</th><th class="num">FBA</th><th class="num">FBM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Amazon payout after referral fee</td><td class="num">$21.24</td><td class="num">$21.24</td></tr>
+          <tr><td>Fulfillment / shipping</td><td class="num">−$4.76</td><td class="num">−$6.40</td></tr>
+          <tr><td>Packaging</td><td class="num">−$0.05</td><td class="num">−$0.65</td></tr>
+          <tr><td>Labour</td><td class="num">$0</td><td class="num">−$0.75</td></tr>
+          <tr><td>Storage (blended over the year)</td><td class="num">−$0.33</td><td class="num">$0</td></tr>
+          <tr><td>Inbound placement</td><td class="num">−$0.30</td><td class="num">$0</td></tr>
+          <tr><td>Prep (label, bag)</td><td class="num">−$0.25</td><td class="num">$0</td></tr>
+          <tr><td>Inbound freight to network</td><td class="num">−$0.35</td><td class="num">−$0.20</td></tr>
+          <tr><td><strong>Contribution before ads and COGS</strong></td><td class="num"><strong>$15.20</strong></td><td class="num"><strong>$13.24</strong></td></tr>
+          <tr><td>Landing cost</td><td class="num">−$7.00</td><td class="num">−$7.00</td></tr>
+          <tr><td><strong>Net profit per unit</strong></td><td class="num"><strong>$8.20</strong></td><td class="num"><strong>$6.24</strong></td></tr>
+          <tr><td>Net margin</td><td class="num">32.8%</td><td class="num">25.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>FBA is $1.96 a unit better here, and it also converts better. That is the normal answer for small, light, fast-moving products. Now change one variable: make it a 22 lb item with a 24 × 16 × 10 in box and FBA jumps into bulky tiers and dimensional weight while a 3PL quotes you $9 flat — and the comparison flips.</p>
+
+    <h2 id="when">5. When FBM wins</h2>
+    <ul>
+      <li><strong>Heavy or bulky products.</strong> Dimensional weight punishes airy, oversized cartons in FBA. A 3PL shipping the same box usually costs less, and there is no placement fee.</li>
+      <li><strong>Slow movers.</strong> Anything selling under about 20 units a month is a storage and aged-inventory liability in FBA, and often pays the low-inventory fee on the units it does sell.</li>
+      <li><strong>High-value, fragile or easily damaged goods.</strong> Every FBA return is a decision: sellable, unsellable, removal. With FBM you inspect it yourself and can resell it.</li>
+      <li><strong>Custom, made-to-order and personalised items.</strong> Nothing to store because nothing exists yet.</li>
+      <li><strong>Multi-channel sellers.</strong> One stock pool serving Amazon, Walmart, Etsy and your own site beats splitting inventory.</li>
+      <li><strong>Products with a compliance or hazmat problem</strong> that FBA restricts or charges extra for.</li>
+      <li><strong>Very large catalogues with long tails.</strong> Keeping 2,000 SKUs live without inventory limits is often worth more than Prime on the top 50.</li>
+    </ul>
+
+    <h2 id="hybrid">6. Hybrid models worth considering</h2>
+    <p>The choice is not binary:</p>
+    <ul>
+      <li><strong>FBA for the top 20% of SKUs, FBM for the tail.</strong> Use FBA where velocity justifies the fees and storage, and keep slow SKUs listed as FBM so the catalogue stays live without inventory risk.</li>
+      <li><strong>FBA plus a 3PL buffer.</strong> Send 6–8 weeks of stock to Amazon and hold the rest at a 3PL, topping up weekly. You pay 3PL storage (usually cheaper per cubic foot) instead of aged-inventory surcharges.</li>
+      <li><strong>Amazon Warehousing and Distribution (AWD).</strong> Bulk storage with automatic replenishment into FBA. It can reduce low-inventory fees on the FBA side, and Amazon advertises it as a way to smooth capacity — check the current storage and replenishment rates before assuming it is cheaper.</li>
+      <li><strong>Seller Fulfilled Prime.</strong> Merchant fulfilment with the Prime badge, if you can hit Amazon's service thresholds (on-time delivery, valid tracking, weekend shipping/handling, nationwide coverage). It requires a reliable 3PL and is unforgiving of stockouts — verify the current requirements before you invest.</li>
+    </ul>
+
+    <h2 id="decision">7. The decision checklist</h2>
+    <ol>
+      <li>Compute <strong>all-in FBA cost per unit</strong>: fulfillment fee × 1.035, plus storage at both off-peak and Q4 rates, placement, prep and inbound freight.</li>
+      <li>Compute <strong>all-in FBM cost per unit</strong>: label from your actual negotiated rate, packaging, labour at a real wage, returns handling and service time.</li>
+      <li>Check the <strong>weight and dimension tiers</strong>. If the packaged unit is close to a boundary, shave the carton by a quarter inch and re-quote — a tier drop is often worth more than a price increase.</li>
+      <li>Estimate the <strong>conversion difference</strong>. If you expect FBM to convert 15% worse, you need roughly that much more traffic, which at a fixed ad budget means fewer sales at the same spend.</li>
+      <li>Run both through the <a href="../index.html">margin calculator</a> with your real ad cost per unit, and compare net profit and margin, not just fees.</li>
+      <li>Re-check every January, when Amazon's US rates change, and after every freight quote.</li>
+    </ol>
+
+    <div class="next-read">
+      Next: <a href="break-even-acos.html">How to Calculate Break-even ACoS</a> — the advertising ceiling that sits on top of whichever fulfilment method you choose.
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </div>
+    <p>Amazon Margin Calc — free margin tools for Amazon sellers.</p>
+    <p class="disclaimer">
+      Amazon, Fulfillment by Amazon and related marks are trademarks of Amazon.com, Inc. Fee figures are estimates based on Amazon's published US fee schedules and may change; confirm current fees in Seller Central before making purchasing or pricing decisions. Nothing on this site is financial, tax or legal advice.
+    </p>
+    <p>© 2026 Amazon Margin Calc.</p>
+  </div>
+</footer>
+
+</body>
+</html>

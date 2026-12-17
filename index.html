@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Amazon FBA &amp; FBM Margin Calculator (2026) — Compare Amazon, Shopify, Etsy &amp; eBay</title>
+<meta name="description" content="Free margin calculator for online sellers. Compare Amazon FBA/FBM referral and fulfillment fees against Shopify, Etsy and eBay presets: net profit, margin, ROI and break-even ACoS per unit, plus a saved product comparison table." />
+<link rel="canonical" href="https://raylee123456.github.io/amazon-margin-calc/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Amazon Margin Calc" />
+<meta name="theme-color" content="#ea580c" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Amazon Margin Calc" />
+<meta property="og:title" content="Amazon FBA &amp; FBM Margin Calculator — Compare Amazon, Shopify, Etsy &amp; eBay" />
+<meta property="og:description" content="Enter a selling price and landed cost to see net profit per unit, margin, ROI and break-even ACoS — on Amazon FBA, Amazon FBM, Shopify, Etsy or eBay." />
+<meta property="og:url" content="https://raylee123456.github.io/amazon-margin-calc/" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Amazon FBA &amp; FBM Margin Calculator" />
+<meta name="twitter:description" content="Referral fees, fulfillment, net profit, ROI and break-even ACoS — compared across four sales channels." />
+
+<!--
+  AdSense: paste your AdSense verification snippet here after approval, e.g.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  No publisher ID is configured on this site yet.
+-->
+
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
+
+<style>
+  /* Calculator components only — base tokens live in assets/style.css */
+  .calc-intro {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .field label span.hint {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .input-box {
+    display: flex;
+    align-items: center;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 0 12px;
+  }
+  .input-box:focus-within {
+    border-color: var(--accent);
+  }
+  .input-box.text input {
+    text-align: left;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .prefix {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  .input-box input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 0;
+    outline: none;
+    text-align: right;
+  }
+  .unit {
+    margin-left: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    background: var(--profit-soft);
+    border: 1px solid var(--profit);
+    border-radius: 13px;
+    padding: 12px;
+  }
+  .kpi.secondary {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .kpi-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--profit);
+    text-transform: uppercase;
+  }
+  .kpi.secondary .kpi-title { color: var(--accent); }
+  .kpi-val {
+    margin-top: 4px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .kpi-val.negative { color: var(--danger); }
+  .kpi-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+    display: flex;
+    margin: 10px 0 12px;
+  }
+  .bar-profit { background: var(--profit); }
+  .bar-cost { background: #64748b; }
+  .bar-fee { background: var(--accent); }
+  .receipt {
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  .r-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    padding: 5px 0;
+    gap: 10px;
+  }
+  .r-row .k { color: var(--muted); }
+  .r-row .v {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+  }
+  .r-row.total {
+    border-top: 1px solid var(--line);
+    margin-top: 6px;
+    padding-top: 10px;
+    font-size: 14px;
+  }
+  .note {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .legend i {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* actions */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .act-btn {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .act-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .act-btn:hover { border-color: var(--accent); }
+  .act-btn.primary:hover { filter: brightness(1.05); }
+
+  /* platform comparison */
+  .compare-card {
+    margin-top: 14px;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .compare-table th {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-align: right;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .compare-table th:first-child,
+  .compare-table td:first-child { text-align: left; }
+  .compare-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .compare-table td:first-child {
+    font-family: inherit;
+    font-weight: 700;
+  }
+  .compare-table tr.is-best td { background: var(--profit-soft); }
+  .compare-table tr.is-current td:first-child::after {
+    content: " ●";
+    color: var(--accent);
+    font-size: 9px;
+    vertical-align: middle;
+  }
+  .compare-table .neg { color: var(--danger); }
+
+  /* saved comparisons */
+  .saved-empty {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 0 2px;
+  }
+  .saved-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .saved-table th {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .saved-table th:first-child,
+  .saved-table td:first-child { text-align: left; }
+  .saved-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .saved-table td:first-child {
+    font-family: inherit;
+    font-weight: 700;
+    max-width: 190px;
+    white-space: normal;
+  }
+  .saved-table td:first-child small {
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .rm {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .rm:hover { color: var(--danger); background: var(--card-2); }
+  .tab-hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Amazon FBA & FBM Margin Calculator",
+  "url": "https://raylee123456.github.io/amazon-margin-calc/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "description": "Calculate Amazon referral fees, FBA fulfillment fees, net profit per unit, profit margin, ROI and break-even ACoS. Includes Shopify, Etsy and eBay fee presets, a copy-to-clipboard summary and a saved product comparison table.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">📦</span> Amazon Margin Calc</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Calculator</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <span class="eyebrow">Amazon · Shopify · Etsy · eBay</span>
+    <h1>Amazon FBA &amp; FBM Margin Calculator</h1>
+    <p class="lede">Calculate referral fees, fulfillment costs, ROI and break-even ACoS in seconds — compare the same product across Amazon FBA, Amazon FBM, Shopify, Etsy and eBay, then save products side by side.</p>
+  </div>
+
+  <p class="calc-intro">Everything runs in your browser. Nothing you type is sent anywhere, and your numbers are saved locally so they are still here next visit.</p>
+
+  <div class="mode-tabs" role="tablist" aria-label="Calculation mode">
+    <button class="mode-btn active" data-mode="forward" role="tab" aria-selected="true">Price → Net Profit &amp; ROI</button>
+    <button class="mode-btn" data-mode="reverse" role="tab" aria-selected="false">Target Profit → Selling Price</button>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-label="Cost inputs">
+
+      <div class="section-label">Product (optional — used for the comparison table)</div>
+      <div class="field">
+        <div class="input-box text">
+          <input id="productName" type="text" placeholder="e.g. Bamboo utensil set" maxlength="60" aria-label="Product name" />
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:14px;">Sales channel</div>
+      <div class="chips" id="channelChips">
+        <button class="chip active" data-channel="amazon_fba">Amazon FBA</button>
+        <button class="chip" data-channel="amazon_fbm">Amazon FBM</button>
+        <button class="chip" data-channel="shopify">Shopify</button>
+        <button class="chip" data-channel="etsy">Etsy</button>
+        <button class="chip" data-channel="ebay">eBay</button>
+      </div>
+
+      <div class="field">
+        <label for="mainAmount">
+          <span id="mainInputLabel">Selling Price</span>
+          <span class="hint" id="mainInputHint">Item price on Amazon</span>
+        </label>
+        <div class="input-box">
+          <span class="prefix">$</span>
+          <input id="mainAmount" type="number" inputmode="decimal" value="29.99" min="0" step="0.50" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="costAmount">
+          <span>Landed Product Cost (COGS)</span>
+          <span class="hint">Unit + import shipping</span>
+        </label>
+        <div class="input-box">
+          <span class="prefix">$</span>
+          <input id="costAmount" type="number" inputmode="decimal" value="7.50" min="0" step="0.25" />
+        </div>
+      </div>
+
+      <div id="categoryBlock">
+        <div class="section-label" style="margin-top:12px;">Referral Fee Category</div>
+        <div class="chips" id="catChips">
+          <button class="chip active" data-rate="15">Standard (15%)</button>
+          <button class="chip" data-rate="8">Electronics / Computers (8%)</button>
+          <button class="chip" data-rate="17">Apparel (17%)</button>
+          <button class="chip" data-rate="20">Jewelry (20%)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="refRate">
+          <span id="refRateLabel">Referral Fee Rate</span>
+          <span class="hint" id="refRateHint">Min. $0.30 per item</span>
+        </label>
+        <div class="input-box">
+          <input id="refRate" type="number" inputmode="decimal" value="15" min="0" max="60" step="0.1" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field" id="fixedFeeField" style="display:none;">
+        <label for="fixedFee">
+          <span>Fixed Fee per Order</span>
+          <span class="hint" id="fixedFeeHint">Payment / listing</span>
+        </label>
+        <div class="input-box">
+          <span class="prefix">$</span>
+          <input id="fixedFee" type="number" inputmode="decimal" value="0.30" min="0" step="0.05" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fulfillFee">
+          <span id="fulfillLabel">FBA Fulfillment Fee</span>
+          <span class="hint" id="fulfillHint">Pick, pack &amp; weight</span>
+        </label>
+        <div class="input-box">
+          <span class="prefix">$</span>
+          <input id="fulfillFee" type="number" inputmode="decimal" value="4.25" min="0" step="0.10" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ppcCost">
+          <span>Storage + Ad Spend / Unit</span>
+          <span class="hint">Optional</span>
+        </label>
+        <div class="input-box">
+          <span class="prefix">$</span>
+          <input id="ppcCost" type="number" inputmode="decimal" value="2.00" min="0" step="0.25" />
+        </div>
+      </div>
+
+      <p class="note" id="channelNote"></p>
+    </section>
+
+    <section class="card" aria-label="Results">
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-title" id="kpi1Title">Net Profit / Unit</div>
+          <div class="kpi-val" id="kpi1Val">$0.00</div>
+          <div class="kpi-sub" id="kpi1Sub">Margin 0.0%</div>
+        </div>
+        <div class="kpi secondary">
+          <div class="kpi-title">ROI · Break-even ACoS</div>
+          <div class="kpi-val" id="kpi2Val">0%</div>
+          <div class="kpi-sub" id="kpi2Sub">Break-even ACoS: 0%</div>
+        </div>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--profit);"></i>Profit</span>
+        <span><i style="background:#64748b;"></i>Product cost + ads</span>
+        <span><i style="background:var(--accent);"></i>Platform fees</span>
+      </div>
+      <div class="bar" aria-hidden="true">
+        <div class="bar-profit" id="barProfit" style="width:40%"></div>
+        <div class="bar-cost" id="barCost" style="width:30%"></div>
+        <div class="bar-fee" id="barFee" style="width:30%"></div>
+      </div>
+
+      <div class="receipt">
+        <div class="r-row">
+          <span class="k">Selling Price</span>
+          <span class="v" id="rSale">$0.00</span>
+        </div>
+        <div class="r-row">
+          <span class="k" id="refRowLabel">Amazon Referral Fee</span>
+          <span class="v" id="rRef">-$0.00</span>
+        </div>
+        <div class="r-row" id="rowFixed" style="display:none;">
+          <span class="k">Fixed fee per order</span>
+          <span class="v" id="rFixed">-$0.00</span>
+        </div>
+        <div class="r-row">
+          <span class="k" id="rFulfillLabel">FBA Fulfillment Fee</span>
+          <span class="v" id="rFulfill">-$0.00</span>
+        </div>
+        <div class="r-row">
+          <span class="k">Payout before product cost</span>
+          <span class="v" id="rPayout">$0.00</span>
+        </div>
+        <div class="r-row">
+          <span class="k">Product cost + storage &amp; ads</span>
+          <span class="v" id="rCost">-$0.00</span>
+        </div>
+        <div class="r-row total">
+          <span class="k">Net Profit</span>
+          <span class="v" id="rProfit">$0.00</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="act-btn primary" id="copyBtn" type="button">Copy summary</button>
+        <button class="act-btn" id="addCompareBtn" type="button">＋ Add to comparison</button>
+      </div>
+
+      <p class="note" id="resultNote">
+        Estimates are for the US market. Actual fees depend on size tier, shipping weight, seasonal rates and surcharges — see the <a href="guides/hidden-storage-return-fees.html">fee guides</a>.
+      </p>
+    </section>
+  </div>
+
+  <!-- AdSense: a responsive unit placed here, between the calculator and the comparison tables, keeps ads below the tool and clearly separated from it. -->
+
+  <section class="card compare-card" aria-label="Platform comparison">
+    <div class="section-label" style="margin-bottom:2px;">Same product, same price — across platforms</div>
+    <p class="tab-hint">Recalculated from the inputs above. Amazon uses your referral rate and FBA fee; Shopify, Etsy and eBay use their preset fees and your merchant shipping cost.</p>
+    <div style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Price</th>
+            <th>Fees</th>
+            <th>Shipping</th>
+            <th>Net profit</th>
+            <th>Margin</th>
+            <th>ROI</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="compareNote"></p>
+  </section>
+
+  <section class="card compare-card" aria-label="Saved product comparison">
+    <div class="section-label" style="margin-bottom:2px;">Product comparison table</div>
+    <p class="tab-hint">Press “Add to comparison” to save the current calculation. Saved rows stay in this browser (localStorage) until you remove them.</p>
+    <div id="savedWrap">
+      <p class="saved-empty" id="savedEmpty">No products saved yet.</p>
+      <div style="overflow-x:auto;">
+        <table class="saved-table" id="savedTable" style="display:none;">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Net profit</th>
+              <th>Margin</th>
+              <th>ROI</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="savedBody"></tbody>
+        </table>
+      </div>
+      <div class="action-row" id="savedActions" style="display:none;">
+        <button class="act-btn" id="clearSavedBtn" type="button">Clear all</button>
+        <button class="act-btn" id="copyTableBtn" type="button">Copy table</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:28px;">
+    <article class="content">
+      <h2 style="margin-top:0;">How this calculator works</h2>
+      <p>The calculator follows the order money is actually deducted from a sale, so the numbers match a settlement report or payout line by line.</p>
+
+      <div class="formula">platform fee   = max(minimum, price × platform rate) + fixed fee per order
+payout         = price − platform fee − fixed fee − shipping/fulfillment
+net profit     = payout − (landed cost + storage + ad spend)
+margin         = net profit ÷ price
+ROI            = net profit ÷ landed cost
+break-even ACoS = (payout − landed cost) ÷ price</div>
+
+      <p><strong>Amazon channels.</strong> The referral fee is a percentage of the total sales price (item price plus shipping or gift wrap you charge), with a $0.30 minimum per unit in most categories. The rate is set by Amazon's <em>fee category</em>, which is not always the category shoppers see. The fulfillment field is Amazon's pick-pack-ship charge for your size tier and weight band — see the <a href="guides/how-amazon-referral-fees-work.html">referral fee table</a> and <a href="guides/fba-vs-fbm-costs.html">FBA vs FBM costs</a>.</p>
+
+      <p><strong>Shopify, Etsy and eBay.</strong> These presets model per-order fees only, using published US rates checked in December 2026:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Channel</th><th>Preset</th><th>What is included</th><th>Not included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Shopify (Basic)</td><td>2.9% + $0.30</td><td>Shopify Payments standard card rate</td><td>$39/month plan, apps, premium or international cards</td></tr>
+            <tr><td>Etsy</td><td>9.5% + $0.45</td><td>6.5% transaction fee + 3% payment processing + $0.25 processing flat + $0.20 listing</td><td>Offsite Ads (12–15%, capped at $100/order), Etsy Ads, subscriptions</td></tr>
+            <tr><td>eBay</td><td>13.6% + $0.40</td><td>Final value fee for most categories on the first $7,500 + per-order fee for orders over $10</td><td>Insertion fees, Promoted Listings, Store subscription, category exceptions</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Every preset is editable: change the percentage or the fixed fee and the results update. The fixed fee field appears only for non-Amazon channels, because Amazon's equivalent is the $0.30 referral minimum.</p>
+
+      <p><strong>Storage and ad spend per unit.</strong> This one field carries the costs that are easy to forget: divide monthly storage by units sold that month, add average CPC × clicks per sale, and add a slice of inbound freight, removal orders and returns. For a stricter number use the <a href="guides/profit-margin-vs-roi.html">fully loaded margin method</a>.</p>
+
+      <p><strong>Break-even ACoS</strong> is the advertising cost of sale at which you make exactly zero profit. Set your target ACoS below it and every advertised sale adds money; above it, ads are buying rank with your margin. See <a href="guides/break-even-acos.html">the ACoS guide</a>.</p>
+
+      <div class="callout tip">
+        <strong class="callout-title">Three features worth knowing</strong>
+        <p><strong>Reverse mode</strong> solves for the price that produces a target profit, respecting the referral minimum and rounding up to the cent. <strong>Copy summary</strong> puts a clean text breakdown on your clipboard for a supplier email, a forum post or your own notes. <strong>Add to comparison</strong> saves the current product to a table below, so you can see five candidates side by side without a spreadsheet.</p>
+      </div>
+
+      <h2>What to check before you trust the number</h2>
+      <ul>
+        <li><strong>Confirm the fee category.</strong> A wrong category can shift the Amazon referral fee by seven percentage points or more.</li>
+        <li><strong>Use the current rate card.</strong> US FBA fees changed on 15 January 2026, a 3.5% fuel and logistics surcharge was added from 17 April 2026, and holiday peak rates run 15 October 2026 – 14 January 2027.</li>
+        <li><strong>Include monthly plan costs.</strong> Amazon Professional is $39.99/month, Shopify Basic $39/month, and eBay Store subscriptions run from a few dollars up. Spread them across your monthly units.</li>
+        <li><strong>Do not forget returns.</strong> Returns processing fees and unsellable units are a permanent cost line for most apparel and electronics sellers.</li>
+      </ul>
+
+      <p class="meta-line">Fee references: <a href="https://sell.amazon.com/pricing" rel="nofollow noopener" target="_blank">Amazon selling fees</a>, <a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics" rel="nofollow noopener" target="_blank">Etsy fee basics</a>, <a href="https://www.ebay.com/sellercenter/selling/fees" rel="nofollow noopener" target="_blank">eBay selling fees</a>, <a href="https://www.shopify.com/pricing" rel="nofollow noopener" target="_blank">Shopify pricing</a>. Presets were checked in December 2026.</p>
+    </article>
+  </section>
+
+  <section style="margin-top:28px;">
+    <h2 style="font-size:21px;letter-spacing:-0.01em;margin:0 0 4px;">Seller guides</h2>
+    <p style="margin:0;color:var(--muted);font-size:14.5px;">Practical, numbers-first explanations of the fees this calculator models.</p>
+
+    <div class="card-grid">
+      <a class="guide-card" href="guides/how-amazon-referral-fees-work.html">
+        <span class="gc-tag">Fees</span>
+        <h3>How Amazon Referral Fees Work by Category</h3>
+        <p>The full 2026 US rate table, minimum fees, price-band rules, and how to confirm the category your product actually falls in.</p>
+      </a>
+      <a class="guide-card" href="guides/fba-vs-fbm-costs.html">
+        <span class="gc-tag">Fulfillment</span>
+        <h3>Understanding FBA vs FBM Costs</h3>
+        <p>Where the real cost difference sits once storage, labor, shipping labels and conversion rate are counted.</p>
+      </a>
+      <a class="guide-card" href="guides/break-even-acos.html">
+        <span class="gc-tag">Advertising</span>
+        <h3>How to Calculate Break-even ACoS</h3>
+        <p>One formula, worked examples at three price points, and the target ACoS you should actually bid to.</p>
+      </a>
+      <a class="guide-card" href="guides/landed-cost-checklist.html">
+        <span class="gc-tag">Sourcing</span>
+        <h3>Landed Cost &amp; Import Shipping Checklist</h3>
+        <p>Every cost between the factory invoice and the first sale, including duty, brokerage and the end of de minimis.</p>
+      </a>
+      <a class="guide-card" href="guides/profit-margin-vs-roi.html">
+        <span class="gc-tag">Metrics</span>
+        <h3>Profit Margin vs ROI for Amazon Sellers</h3>
+        <p>Why the same product can look healthy on margin and sick on ROI, and which one to price against.</p>
+      </a>
+      <a class="guide-card" href="guides/private-label-pricing.html">
+        <span class="gc-tag">Pricing</span>
+        <h3>Pricing Strategy for New Private Label Products</h3>
+        <p>Launch pricing, coupon math, price anchoring and the floor price you should never cross.</p>
+      </a>
+      <a class="guide-card" href="guides/hidden-storage-return-fees.html">
+        <span class="gc-tag">Fees</span>
+        <h3>Avoiding Hidden Storage &amp; Return Fees</h3>
+        <p>Aged inventory surcharges, peak storage, low-inventory fees and what a return really costs per unit.</p>
+      </a>
+      <a class="guide-card" href="guides/us-marketplace-margins.html">
+        <span class="gc-tag">Benchmarks</span>
+        <h3>Quick Guide to US Marketplace Margins</h3>
+        <p>Realistic margin bands by category, and the three-line sanity check before you order inventory.</p>
+      </a>
+      <a class="guide-card" href="guides/settlement-report-fees.html">
+        <span class="gc-tag">Accounting</span>
+        <h3>Reading Your Settlement Report Line by Line</h3>
+        <p>Where each fee appears, which lines reduce payout, and how to reconcile the calculator with Amazon's numbers.</p>
+      </a>
+      <a class="guide-card" href="guides/fba-fee-changes-2026.html">
+        <span class="gc-tag">2026</span>
+        <h3>Amazon US Fee Changes in 2026</h3>
+        <p>The January rate card, the April fuel surcharge, peak season and what each change does to a $24.99 product.</p>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">Calculator</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <p>Amazon Margin Calc — free margin tools for online sellers. Independent, not affiliated with Amazon, Shopify, Etsy or eBay.</p>
+    <p class="disclaimer">
+      Amazon, Fulfillment by Amazon, Shopify, Etsy and eBay are trademarks of their respective owners. This site is an independent tool and is not endorsed by or affiliated with any of them. Fee figures are estimates based on published US fee schedules and may change; always confirm current fees in each platform's seller dashboard before making purchasing or pricing decisions. Nothing on this site is financial, tax or legal advice.
+    </p>
+    <p>© 2026 Amazon Margin Calc.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => (n < 0 ? "-$" + Math.abs(n).toFixed(2) : "$" + n.toFixed(2));
+  const num = (id) => Math.max(0, Number($(id).value) || 0);
+
+  const CHANNELS = {
+    amazon_fba: {
+      label: "Amazon FBA", amazon: true, presetRate: null, fixed: 0,
+      note: "Amazon referral fee by category, plus the FBA fulfillment fee for your size tier and weight (rate card + 3.5% fuel and logistics surcharge)."
+    },
+    amazon_fbm: {
+      label: "Amazon FBM", amazon: true, presetRate: null, fixed: 0,
+      note: "Amazon referral fee by category, plus your own shipping and packaging cost per order."
+    },
+    shopify: {
+      label: "Shopify", amazon: false, presetRate: 2.9, fixed: 0.30,
+      note: "Shopify Payments standard card rate, 2.9% + $0.30 (Basic plan). The $39/month plan fee, apps and premium card rates are not included."
+    },
+    etsy: {
+      label: "Etsy", amazon: false, presetRate: 9.5, fixed: 0.45,
+      note: "6.5% transaction fee + 3% payment processing, plus $0.45 fixed ($0.25 processing + $0.20 listing). Offsite Ads of 12–15% and Etsy Ads are not included."
+    },
+    ebay: {
+      label: "eBay", amazon: false, presetRate: 13.6, fixed: 0.40,
+      note: "Final value fee of 13.6% for most categories on the first $7,500 of the sale, plus a $0.40 per-order fee for orders over $10 (managed payments included)."
+    }
+  };
+
+  const store = {
+    get(k, fallback) {
+      try {
+        const v = localStorage.getItem("amz_calc_" + k);
+        return v === null ? fallback : v;
+      } catch (e) { return fallback; }
+    },
+    set(k, v) {
+      try { localStorage.setItem("amz_calc_" + k, String(v)); } catch (e) {}
+    }
+  };
+
+  let mode = store.get("mode", "forward");
+  let channel = store.get("channel", "amazon_fba");
+  if (!CHANNELS[channel]) channel = "amazon_fba";
+
+  // separate memory for the two fulfilment costs
+  let fbaFee = Number(store.get("fbaFee", "4.25"));
+  let shipFee = Number(store.get("shipFee", "6.40"));
+  let amzRate = Number(store.get("refRate", "15"));
+
+  const isAmazon = (ch) => CHANNELS[ch].amazon;
+  const rateFor = (ch) => (isAmazon(ch) ? amzRate : Number(store.get(ch + "_rate", CHANNELS[ch].presetRate)));
+  const fixedFor = (ch) => (isAmazon(ch) ? 0 : Number(store.get(ch + "_fixed", CHANNELS[ch].fixed)));
+  const fulfillFor = (ch) => (ch === "amazon_fba" ? fbaFee : shipFee);
+
+  function feesFor(ch, price) {
+    const rate = rateFor(ch);
+    if (isAmazon(ch)) {
+      return { percent: price > 0 ? Math.max(0.30, price * rate / 100) : 0, fixed: 0, rate: rate };
+    }
+    return { percent: price * rate / 100, fixed: fixedFor(ch), rate: rate };
+  }
+
+  function metrics(ch, price) {
+    const fulfill = fulfillFor(ch);
+    const cogs = num("costAmount");
+    const ads = num("ppcCost");
+    const totalCost = cogs + ads;
+    const fee = feesFor(ch, price);
+    const payout = price - fee.percent - fee.fixed - fulfill;
+    const profit = payout - totalCost;
+    const margin = price > 0 ? (profit / price) * 100 : 0;
+    const roi = cogs > 0 ? (profit / cogs) * 100 : 0;
+    const beAcos = price > 0 ? Math.max(0, ((payout - cogs) / price) * 100) : 0;
+
+    return {
+      ch: ch, price: price, feePercent: fee.percent, feeFixed: fee.fixed, rate: fee.rate,
+      fulfill: fulfill, cogs: cogs, ads: ads, totalCost: totalCost,
+      payout: payout, profit: profit, margin: margin, roi: roi, beAcos: beAcos
+    };
+  }
+
+  function calc(ch, priceInput) {
+    if (mode !== "reverse") return metrics(ch, priceInput);
+
+    const fulfill = fulfillFor(ch);
+    const totalCost = num("costAmount") + num("ppcCost");
+    const rate = rateFor(ch);
+    const fixed = fixedFor(ch);
+    const denom = 1 - rate / 100;
+    let price = denom > 0 ? (priceInput + fulfill + totalCost + fixed) / denom : 0;
+
+    if (isAmazon(ch) && price > 0 && price * rate / 100 < 0.30) {
+      price = priceInput + fulfill + totalCost + 0.30;
+    }
+    price = Math.ceil(price * 100) / 100;
+
+    return metrics(ch, price);
+  }
+
+  function render() {
+    const ch = CHANNELS[channel];
+
+    document.querySelectorAll(".mode-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === mode);
+      b.setAttribute("aria-selected", b.dataset.mode === mode ? "true" : "false");
+    });
+    document.querySelectorAll("#channelChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.channel === channel);
+    });
+
+    // labels by channel
+    const amazon = ch.amazon;
+    $("categoryBlock").style.display = amazon ? "block" : "none";
+    $("fixedFeeField").style.display = amazon ? "none" : "block";
+    $("rowFixed").style.display = amazon ? "none" : "flex";
+
+    $("refRateLabel").textContent = amazon ? "Referral Fee Rate" : "Platform + processing fee";
+    $("refRateHint").textContent = amazon ? "Min. $0.30 per item" : "Preset, editable";
+    $("refRowLabel").textContent = amazon ? "Amazon Referral Fee" : "Platform + processing fee";
+    $("fixedFeeHint").textContent = channel === "etsy" ? "$0.25 payment + $0.20 listing" : (channel === "ebay" ? "Per-order fee" : "Payment processing flat");
+
+    if (channel === "amazon_fba") {
+      $("fulfillLabel").textContent = "FBA Fulfillment Fee";
+      $("fulfillHint").textContent = "Pick, pack & weight";
+      $("rFulfillLabel").textContent = "FBA Fulfillment Fee";
+    } else if (channel === "amazon_fbm") {
+      $("fulfillLabel").textContent = "FBM Shipping & Packaging";
+      $("fulfillHint").textContent = "Your shipping cost";
+      $("rFulfillLabel").textContent = "FBM Shipping & Packaging";
+    } else {
+      $("fulfillLabel").textContent = "Shipping & Packaging per Order";
+      $("fulfillHint").textContent = "Label + box + labour";
+      $("rFulfillLabel").textContent = "Shipping & Packaging";
+    }
+
+    $("channelNote").textContent = ch.note;
+
+    if (mode === "reverse") {
+      $("mainInputLabel").textContent = "Target Net Profit";
+      $("mainInputHint").textContent = "Profit you want per unit";
+    } else {
+      $("mainInputLabel").textContent = "Selling Price";
+      $("mainInputHint").textContent = amazon ? "Item price on Amazon" : "Price in your store";
+    }
+
+    const r = calc(channel, num("mainAmount"));
+
+    if (mode === "reverse") {
+      $("kpi1Title").textContent = "Recommended Price";
+      $("kpi1Val").textContent = fmt(r.price);
+      $("kpi1Val").classList.remove("negative");
+      $("kpi1Sub").textContent = "Net profit " + fmt(r.profit) + " (" + r.margin.toFixed(1) + "%)";
+    } else {
+      $("kpi1Title").textContent = "Net Profit / Unit";
+      $("kpi1Val").textContent = fmt(r.profit);
+      $("kpi1Val").classList.toggle("negative", r.profit < 0);
+      $("kpi1Sub").textContent = "Margin " + r.margin.toFixed(1) + "%";
+    }
+
+    $("kpi2Val").textContent = r.roi.toFixed(1) + "%";
+    $("kpi2Sub").textContent = "Break-even ACoS: " + r.beAcos.toFixed(1) + "%";
+
+    $("rSale").textContent = fmt(r.price);
+    $("rRef").textContent = "-" + fmt(r.feePercent);
+    $("rFixed").textContent = "-" + fmt(r.feeFixed);
+    $("rFulfill").textContent = "-" + fmt(r.fulfill);
+    $("rPayout").textContent = fmt(r.payout);
+    $("rCost").textContent = "-" + fmt(r.totalCost);
+    $("rProfit").textContent = fmt(r.profit);
+
+    if (r.price > 0) {
+      const pW = Math.max(0, r.profit);
+      const cW = Math.max(0, r.totalCost);
+      const fW = Math.max(0, r.feePercent + r.feeFixed + r.fulfill);
+      const sum = pW + cW + fW || 1;
+      $("barProfit").style.width = (pW / sum * 100) + "%";
+      $("barCost").style.width = (cW / sum * 100) + "%";
+      $("barFee").style.width = (fW / sum * 100) + "%";
+    }
+
+    renderCompare(num("mainAmount"));
+  }
+
+  function renderCompare(priceInput) {
+    const body = $("compareBody");
+    const order = ["amazon_fba", "amazon_fbm", "shopify", "etsy", "ebay"];
+    // In reverse mode every channel is compared at the price the current channel needs.
+    const sharedPrice = mode === "reverse" ? calc(channel, priceInput).price : priceInput;
+    const rows = order.map((ch) => metrics(ch, sharedPrice));
+    const best = rows.reduce((a, b) => (b.profit > a.profit ? b : a), rows[0]);
+
+    body.innerHTML = rows.map((r) => {
+      const cls = (r.ch === best.ch ? "is-best " : "") + (r.ch === channel ? "is-current" : "");
+      const feeText = isAmazon(r.ch)
+        ? "-" + fmt(r.feePercent)
+        : "-" + fmt(r.feePercent + r.feeFixed);
+      return '<tr class="' + cls.trim() + '">' +
+        "<td>" + CHANNELS[r.ch].label + "</td>" +
+        "<td>" + fmt(r.price) + "</td>" +
+        "<td>" + feeText + "</td>" +
+        "<td>-" + fmt(r.fulfill) + "</td>" +
+        '<td class="' + (r.profit < 0 ? "neg" : "") + '">' + fmt(r.profit) + "</td>" +
+        '<td class="' + (r.margin < 0 ? "neg" : "") + '">' + r.margin.toFixed(1) + "%</td>" +
+        '<td class="' + (r.roi < 0 ? "neg" : "") + '">' + r.roi.toFixed(1) + "%</td>" +
+        "</tr>";
+    }).join("");
+
+    $("compareNote").textContent = "Highest net profit at this price: " + CHANNELS[best.ch].label + " at " + fmt(best.profit) + " per unit. Fees exclude monthly plan costs, so a channel with a subscription looks better here than on your P&L." + (mode === "reverse" ? " In reverse mode all channels are compared at the price shown for " + CHANNELS[channel].label + "." : "");
+  }
+
+  // ---------- copy summary ----------
+  function summaryText() {
+    const r = calc(channel, num("mainAmount"));
+    const name = $("productName").value.trim() || "Untitled product";
+    const lines = [];
+    lines.push("MARGIN SUMMARY — " + CHANNELS[channel].label);
+    lines.push("Product: " + name);
+    lines.push("Date: " + new Date().toISOString().slice(0, 10));
+    lines.push("");
+    lines.push("Selling price:        " + fmt(r.price));
+    lines.push((isAmazon(channel) ? "Referral fee (" : "Platform fee (") + r.rate + "%):   -" + fmt(r.feePercent));
+    if (!isAmazon(channel)) lines.push("Fixed fee per order:  -" + fmt(r.feeFixed));
+    lines.push((channel === "amazon_fba" ? "FBA fulfillment:      -" : "Shipping & packaging: -") + fmt(r.fulfill));
+    lines.push("Payout:               " + fmt(r.payout));
+    lines.push("Landed cost:          -" + fmt(r.cogs));
+    lines.push("Storage + ad spend:   -" + fmt(r.ads));
+    lines.push("");
+    lines.push("Net profit per unit:  " + fmt(r.profit) + "  (" + r.margin.toFixed(1) + "% margin, " + r.roi.toFixed(1) + "% ROI)");
+    lines.push("Break-even ACoS:      " + r.beAcos.toFixed(1) + "%");
+    lines.push("");
+    lines.push("Estimates use published US fee rates; confirm fees before committing to inventory.");
+    lines.push("Calculated at raylee123456.github.io/amazon-margin-calc/");
+    return lines.join("\n");
+  }
+
+  function flash(btn, text) {
+    const original = btn.textContent;
+    btn.textContent = text;
+    btn.disabled = true;
+    setTimeout(function () { btn.textContent = original; btn.disabled = false; }, 1500);
+  }
+
+  function copyText(text, btn, okText) {
+    const done = function () { flash(btn, okText); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { flash(btn, "Copy failed"); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  // ---------- saved comparisons ----------
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem("amz_compare_list");
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveSaved(arr) {
+    try { localStorage.setItem("amz_compare_list", JSON.stringify(arr.slice(0, 12))); } catch (e) {}
+  }
+
+  function renderSaved() {
+    const arr = loadSaved();
+    const table = $("savedTable");
+    const body = $("savedBody");
+    const empty = $("savedEmpty");
+    const actions = $("savedActions");
+
+    if (!arr.length) {
+      table.style.display = "none";
+      empty.style.display = "block";
+      actions.style.display = "none";
+      return;
+    }
+    table.style.display = "table";
+    empty.style.display = "none";
+    actions.style.display = "flex";
+
+    body.innerHTML = arr.map(function (it) {
+      return "<tr>" +
+        "<td>" + escapeHtml(it.name) + "<small>" + escapeHtml(CHANNELS[it.channel] ? CHANNELS[it.channel].label : it.channel) + " · " + it.date + "</small></td>" +
+        '<td class="' + (it.price < 0 ? "neg" : "") + '">' + fmt(it.price) + "</td>" +
+        '<td class="' + (it.profit < 0 ? "neg" : "") + '">' + fmt(it.profit) + "</td>" +
+        '<td class="' + (it.margin < 0 ? "neg" : "") + '">' + it.margin.toFixed(1) + "%</td>" +
+        '<td class="' + (it.roi < 0 ? "neg" : "") + '">' + it.roi.toFixed(1) + "%</td>" +
+        '<td><button class="rm" type="button" data-remove="' + it.id + '" aria-label="Remove ' + escapeHtml(it.name) + '">×</button></td>' +
+        "</tr>";
+    }).join("");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  // ---------- events ----------
+  $("mainAmount").value = store.get("mainAmount", "29.99");
+  $("costAmount").value = store.get("costAmount", "7.50");
+  $("ppcCost").value = store.get("ppcCost", "2.00");
+  $("productName").value = store.get("productName", "");
+  $("fixedFee").value = fixedFor(channel) || 0.30;
+  $("refRate").value = isAmazon(channel) ? amzRate : rateFor(channel);
+  $("fulfillFee").value = fulfillFor(channel);
+
+  document.querySelectorAll(".mode-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.dataset.mode;
+      store.set("mode", mode);
+      render();
+    });
+  });
+
+  document.querySelectorAll("#channelChips .chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      channel = c.dataset.channel;
+      store.set("channel", channel);
+      $("refRate").value = isAmazon(channel) ? amzRate : rateFor(channel);
+      $("fixedFee").value = fixedFor(channel) || 0.30;
+      $("fulfillFee").value = fulfillFor(channel);
+      render();
+    });
+  });
+
+  document.querySelectorAll("#catChips .chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      document.querySelectorAll("#catChips .chip").forEach(function (x) { x.classList.remove("active"); });
+      c.classList.add("active");
+      amzRate = Number(c.dataset.rate);
+      store.set("refRate", amzRate);
+      if (isAmazon(channel)) $("refRate").value = amzRate;
+      render();
+    });
+  });
+
+  $("refRate").addEventListener("input", function () {
+    const v = Number($("refRate").value) || 0;
+    if (isAmazon(channel)) {
+      amzRate = Math.min(60, v);
+      store.set("refRate", amzRate);
+    } else {
+      store.set(channel + "_rate", Math.min(60, v));
+    }
+    render();
+  });
+
+  $("fixedFee").addEventListener("input", function () {
+    if (!isAmazon(channel)) store.set(channel + "_fixed", Number($("fixedFee").value) || 0);
+    render();
+  });
+
+  $("fulfillFee").addEventListener("input", function () {
+    const v = Number($("fulfillFee").value) || 0;
+    if (channel === "amazon_fba") { fbaFee = v; store.set("fbaFee", v); }
+    else { shipFee = v; store.set("shipFee", v); }
+    render();
+  });
+
+  ["mainAmount", "costAmount", "ppcCost"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      store.set(id, $(id).value);
+      render();
+    });
+  });
+
+  $("productName").addEventListener("input", function () {
+    store.set("productName", $("productName").value);
+  });
+
+  $("copyBtn").addEventListener("click", function () {
+    copyText(summaryText(), $("copyBtn"), "Copied ✓");
+  });
+
+  $("addCompareBtn").addEventListener("click", function () {
+    const r = calc(channel, num("mainAmount"));
+    const name = $("productName").value.trim() || CHANNELS[channel].label + " item";
+    const arr = loadSaved();
+    const entry = {
+      id: "p" + Date.now() + Math.floor(Math.random() * 1000),
+      name: name, channel: channel,
+      price: Math.round(r.price * 100) / 100,
+      profit: Math.round(r.profit * 100) / 100,
+      margin: Math.round(r.margin * 10) / 10,
+      roi: Math.round(r.roi * 10) / 10,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    const dup = arr.findIndex(function (x) { return x.name === entry.name && x.channel === entry.channel; });
+    if (dup >= 0) arr.splice(dup, 1);
+    arr.unshift(entry);
+    saveSaved(arr);
+    renderSaved();
+    flash($("addCompareBtn"), "Added ✓");
+  });
+
+  $("savedBody").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-remove]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-remove");
+    saveSaved(loadSaved().filter(function (x) { return x.id !== id; }));
+    renderSaved();
+  });
+
+  $("clearSavedBtn").addEventListener("click", function () {
+    if (!confirm("Remove all saved products from this browser?")) return;
+    saveSaved([]);
+    renderSaved();
+  });
+
+  $("copyTableBtn").addEventListener("click", function () {
+    const arr = loadSaved();
+    if (!arr.length) return;
+    const rows = ["PRODUCT\tCHANNEL\tPRICE\tNET PROFIT\tMARGIN\tROI"];
+    arr.forEach(function (it) {
+      rows.push([it.name, CHANNELS[it.channel] ? CHANNELS[it.channel].label : it.channel,
+        it.price.toFixed(2), it.profit.toFixed(2), it.margin.toFixed(1) + "%", it.roi.toFixed(1) + "%"].join("\t"));
+    });
+    copyText(rows.join("\n"), $("copyTableBtn"), "Copied ✓");
+  });
+
+  renderSaved();
+  render();
+})();
+</script>
+</body>
+</html>

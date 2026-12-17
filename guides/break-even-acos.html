@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Calculate Break-even ACoS for Amazon PPC (With Examples)</title>
+<meta name="description" content="The break-even ACoS formula for Amazon sellers, worked examples at three price points, a max-CPC table by conversion rate, and how to set a target ACoS you can actually bid to." />
+<link rel="canonical" href="https://raylee123456.github.io/amazon-margin-calc/guides/break-even-acos.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Amazon Margin Calc" />
+<meta property="og:title" content="How to Calculate Break-even ACoS for Amazon PPC" />
+<meta property="og:description" content="Your advertising ceiling per unit, in one formula — with worked examples and a max-CPC table by conversion rate." />
+<meta property="og:url" content="https://raylee123456.github.io/amazon-margin-calc/guides/break-even-acos.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- AdSense: insert the verification script and any ad unit snippet after approval. No publisher ID is configured yet. -->
+
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Calculate Break-even ACoS for Amazon PPC",
+  "description": "The break-even ACoS formula, worked examples and a max-CPC table by conversion rate.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "Amazon Margin Calc" },
+  "publisher": { "@type": "Organization", "name": "Amazon Margin Calc" },
+  "mainEntityOfPage": "https://raylee123456.github.io/amazon-margin-calc/guides/break-even-acos.html"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">📦</span> Amazon Margin Calc</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html" aria-current="page">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">Advertising</span>
+    <h1>How to Calculate Break-even ACoS</h1>
+    <p class="lede">Break-even ACoS is the advertising cost at which you make exactly nothing. Every campaign you run should be judged against it — and every bid should be derived from it.</p>
+    <p class="meta-line">Updated 17 December 2026 · 8 min read</p>
+  </div>
+
+  <article class="content">
+
+    <div class="toc">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#what">ACoS, TACoS and break-even ACoS</a></li>
+        <li><a href="#formula">The formula</a></li>
+        <li><a href="#examples">Three worked examples</a></li>
+        <li><a href="#target">From break-even to target ACoS</a></li>
+        <li><a href="#bid">Turning ACoS into a maximum bid</a></li>
+        <li><a href="#errors">Six ways this goes wrong</a></li>
+        <li><a href="#routine">A monthly routine</a></li>
+      </ol>
+    </div>
+
+    <h2 id="what">1. ACoS, TACoS and break-even ACoS</h2>
+    <p><strong>ACoS</strong> (advertising cost of sale) is ad spend divided by ad-attributed revenue. Spend $300 on Sponsored Products and generate $1,000 of advertised sales, and your ACoS is 30%. It is a campaign metric, and it says nothing on its own about whether you are making money.</p>
+    <p><strong>TACoS</strong> (total advertising cost of sale) is ad spend divided by <em>total</em> revenue, including the organic sales the ads drag along. Same $300 spend, $1,000 advertised plus $1,500 organic, and TACoS is 12%. It measures how much of the business advertising actually costs to run, and it is the number that matters at the account level.</p>
+    <p><strong>Break-even ACoS</strong> is the ACoS at which your contribution margin per unit hits zero. Below it, every advertised sale adds profit; above it, every advertised sale removes profit — you are buying rank, reviews or velocity with your own money.</p>
+
+    <h2 id="formula">2. The formula</h2>
+    <p>Work per unit, not per campaign. The per-unit contribution before ads is what an ad has to fit inside.</p>
+
+    <div class="formula">break-even ACoS = (selling price − referral fee − fulfillment − landed cost) ÷ selling price
+                = (payout − landed cost) ÷ selling price</div>
+
+    <p>If you want a stricter version that also covers storage, returns and inbound freight, subtract those per-unit costs from the numerator too. That gives the honest ceiling; most sellers use the simple version and then wonder why a "break-even" campaign loses money in the settlement report.</p>
+
+    <div class="formula">strict break-even ACoS = (payout − landed cost − storage − returns − inbound) ÷ selling price</div>
+
+    <p>Note what the denominator is: the <em>price</em>. ACoS is spend over sales, and sales are gross. Dividing by profit instead is the most common arithmetic error in Amazon advertising spreadsheets.</p>
+
+    <h2 id="examples">3. Three worked examples</h2>
+    <p>All three use 2026 US rates, a 15% referral fee unless stated, and FBA fulfillment fees of $4.76 for a 12 oz large-standard unit (rate card plus the 3.5% fuel and logistics surcharge).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Line</th><th class="num">A: $19.99</th><th class="num">B: $29.99</th><th class="num">C: $9.99 (beauty, 8%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Selling price</td><td class="num">$19.99</td><td class="num">$29.99</td><td class="num">$9.99</td></tr>
+          <tr><td>Referral fee</td><td class="num">−$3.00</td><td class="num">−$4.50</td><td class="num">−$0.80</td></tr>
+          <tr><td>FBA fulfillment</td><td class="num">−$4.76</td><td class="num">−$4.76</td><td class="num">−$3.81</td></tr>
+          <tr><td>Amazon payout</td><td class="num">$12.23</td><td class="num">$20.73</td><td class="num">$5.38</td></tr>
+          <tr><td>Landed cost</td><td class="num">−$6.00</td><td class="num">−$7.50</td><td class="num">−$2.50</td></tr>
+          <tr><td>Contribution before ads</td><td class="num">$6.23</td><td class="num">$13.23</td><td class="num">$2.88</td></tr>
+          <tr><td><strong>Break-even ACoS</strong></td><td class="num"><strong>31.2%</strong></td><td class="num"><strong>44.1%</strong></td><td class="num"><strong>28.8%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Read them like this: on product B, a campaign at 30% ACoS is profitable — it leaves $4.23 of the $13.23 available before ads. On product A, 30% ACoS leaves about $0.23 a unit, which one return wipes out. On product C, 28.8% is the ceiling, so a "good-looking" 25% ACoS campaign still only makes about $0.38 a unit.</p>
+
+    <div class="callout tip">
+      <strong class="callout-title">The low-price trap</strong>
+      <p>Break-even ACoS falls fast as price falls, because fixed fees (fulfillment, the $0.30 referral floor, prep) take a bigger share. Under $12, advertising is usually a rank-building expense, not a profit centre. Fund it deliberately and stop when the rank holds.</p>
+    </div>
+
+    <h2 id="target">4. From break-even to target ACoS</h2>
+    <p>Nobody should bid to break-even and hope. Set a target below the ceiling, with room for the costs your simple formula leaves out.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Target ACoS</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Launch, first 60–90 days</td><td>60–80% of break-even</td><td>You are buying velocity, review count and keyword rank; profit is deferred on purpose</td></tr>
+          <tr><td>Growth, months 3–9</td><td>40–60% of break-even</td><td>Rank is forming; keep some loss tolerance on discovery campaigns</td></tr>
+          <tr><td>Mature, defending position</td><td>20–35% of break-even</td><td>Ads protect organic rank and harvest competitor traffic</td></tr>
+          <tr><td>Harvest, thin-margin ASINs</td><td>Below 20% of break-even</td><td>Only exact-match, high-converting keywords; let organic do the rest</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>With a 44.1% break-even, a mature product should be targeted around 10–15% ACoS at the campaign level and 6–10% TACoS overall. If your campaigns cannot get there after three months of optimisation, either the price is too low, the category is too competitive, or the product is not differentiated enough — and no amount of bid tweaking fixes any of those.</p>
+
+    <h2 id="bid">5. Turning ACoS into a maximum bid</h2>
+    <p>A target ACoS and a conversion rate together give you the maximum you can pay per click:</p>
+
+    <div class="formula">max CPC = target ACoS × selling price × conversion rate</div>
+
+    <p>For a $29.99 product at a 25% target ACoS and a 10% conversion rate: 0.25 × 29.99 × 0.10 = <strong>$0.75</strong>. Bid above that and the campaign drifts past target on every click.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Target ACoS</th><th class="num">CVR 5%</th><th class="num">CVR 8%</th><th class="num">CVR 10%</th><th class="num">CVR 15%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>15%</td><td class="num">$0.22</td><td class="num">$0.36</td><td class="num">$0.45</td><td class="num">$0.67</td></tr>
+          <tr><td>20%</td><td class="num">$0.30</td><td class="num">$0.48</td><td class="num">$0.60</td><td class="num">$0.90</td></tr>
+          <tr><td>25%</td><td class="num">$0.37</td><td class="num">$0.60</td><td class="num">$0.75</td><td class="num">$1.12</td></tr>
+          <tr><td>30%</td><td class="num">$0.45</td><td class="num">$0.72</td><td class="num">$0.90</td><td class="num">$1.35</td></tr>
+          <tr><td>35%</td><td class="num">$0.52</td><td class="num">$0.84</td><td class="num">$1.05</td><td class="num">$1.57</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta-line">Max CPC on a $29.99 selling price, by target ACoS and conversion rate.</p>
+
+    <p>Two consequences. First, conversion rate is worth more than bid skill: doubling CVR doubles the price you can afford to pay for a click. Second, at a 5% conversion rate most categories are unwinnable on price — the work belongs in the listing (images, A+ content, reviews, price), not the campaign.</p>
+
+    <h2 id="errors">6. Six ways this goes wrong</h2>
+    <ol>
+      <li><strong>Dividing by profit instead of price.</strong> ACoS is spend ÷ sales. Using contribution margin in the denominator inflates the ceiling by 2–4× and produces campaigns that lose money at "20% ACoS".</li>
+      <li><strong>Forgetting the fulfillment fee.</strong> On a $19.99 item, FBA is 24% of the price. A break-even ACoS calculated on price minus referral fee alone is fiction.</li>
+      <li><strong>Treating ad-attributed sales as incremental.</strong> Some of those buyers would have found you organically. If 30% of "ad" sales are cannibalised, your effective ACoS is 43% higher than reported.</li>
+      <li><strong>Ignoring returns.</strong> A 12% return rate on an apparel ASIN means roughly 12% of the revenue your ACoS is divided by comes back — and each return costs a processing fee.</li>
+      <li><strong>Using last month's fees.</strong> Amazon changed US fulfillment rates on 15 January 2026 and added a 3.5% fuel and logistics surcharge from 17 April 2026. Recalculate break-even annually at minimum.</li>
+      <li><strong>Judging a launch like a mature product.</strong> Launch ACoS of 60% is a deliberate investment. The mistake is not the number; it is never having an exit date for it.</li>
+    </ol>
+
+    <h2 id="routine">7. A monthly routine</h2>
+    <ol>
+      <li>Pull the last 30 days from the advertising console and the business report.</li>
+      <li>Recompute break-even ACoS for each ASIN whose price, cost or fee tier changed.</li>
+      <li>Compare campaign ACoS to target; pause anything above break-even for two consecutive weeks without a rank gain.</li>
+      <li>Recalculate max CPC per campaign from its own conversion rate — not the account average.</li>
+      <li>Check TACoS against the previous month. Rising TACoS with flat sales is the clearest sign of ad dependency.</li>
+      <li>Record it. A one-line row per ASIN per month makes the trend visible, and the trend is the decision.</li>
+    </ol>
+
+    <div class="callout">
+      <strong class="callout-title">Use the calculator</strong>
+      <p>The <a href="../index.html">margin calculator</a> shows break-even ACoS live as you change the price or landed cost. Set the ad spend field to zero to see the pre-ad contribution, which is the numerator of the formula.</p>
+    </div>
+
+    <div class="next-read">
+      Next: <a href="profit-margin-vs-roi.html">Profit Margin vs ROI for Amazon Sellers</a> — why two sellers with identical ACoS can have very different businesses.
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </div>
+    <p>Amazon Margin Calc — free margin tools for Amazon sellers.</p>
+    <p class="disclaimer">
+      Amazon, Fulfillment by Amazon and related marks are trademarks of Amazon.com, Inc. Fee figures are estimates based on Amazon's published US fee schedules and may change; confirm current fees in Seller Central before making purchasing or pricing decisions. Nothing on this site is financial, tax or legal advice.
+    </p>
+    <p>© 2026 Amazon Margin Calc.</p>
+  </div>
+</footer>
+
+</body>
+</html>

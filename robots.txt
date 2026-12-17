@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# No crawl-delay is set. Advertising and analytics scripts are not used on this site.
+Sitemap: https://raylee123456.github.io/amazon-margin-calc/sitemap.xml

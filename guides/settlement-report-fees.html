@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reading Your Amazon Settlement Report Line by Line</title>
+<meta name="description" content="How to read an Amazon settlement report: where each fee appears, which lines reduce your payout, how to map them to your margin model, and a 30-minute monthly close." />
+<link rel="canonical" href="https://raylee123456.github.io/amazon-margin-calc/guides/settlement-report-fees.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Amazon Margin Calc" />
+<meta property="og:title" content="Reading Your Amazon Settlement Report Line by Line" />
+<meta property="og:description" content="Where each Amazon fee appears in the settlement report, and how to reconcile it with your margin model." />
+<meta property="og:url" content="https://raylee123456.github.io/amazon-margin-calc/guides/settlement-report-fees.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- AdSense: insert the verification script and any ad unit snippet after approval. No publisher ID is configured yet. -->
+
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Reading Your Amazon Settlement Report Line by Line",
+  "description": "Where each Amazon fee appears, which lines reduce payout, and how to reconcile the settlement report with your margin model.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "Amazon Margin Calc" },
+  "publisher": { "@type": "Organization", "name": "Amazon Margin Calc" },
+  "mainEntityOfPage": "https://raylee123456.github.io/amazon-margin-calc/guides/settlement-report-fees.html"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">📦</span> Amazon Margin Calc</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html" aria-current="page">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">Accounting</span>
+    <h1>Reading Your Settlement Report Line by Line</h1>
+    <p class="lede">Every number in your margin model exists somewhere in this report. Once you know which line to look at, the monthly close takes half an hour instead of a weekend.</p>
+    <p class="meta-line">Updated 17 December 2026 · 9 min read</p>
+  </div>
+
+  <article class="content">
+
+    <div class="toc">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#where">Where the report lives</a></li>
+        <li><a href="#structure">How a settlement is structured</a></li>
+        <li><a href="#lines">The lines that matter</a></li>
+        <li><a href="#map">Mapping fees to your margin model</a></li>
+        <li><a href="#gaps">Why your model and the report disagree</a></li>
+        <li><a href="#close">A 30-minute monthly close</a></li>
+      </ol>
+    </div>
+
+    <h2 id="where">1. Where the report lives</h2>
+    <p>In Seller Central, go to <strong>Payments → Reports → Date Range Reports</strong> (older accounts show "Settlement Reports" under Payments). You can request a report for any date range and download it as CSV or as a flat file, and Amazon also keeps a per-settlement statement you can open in the browser.</p>
+
+    <p>Two different downloads get confused, so be clear about which you need:</p>
+    <ul>
+      <li><strong>Settlement report</strong> — one row per transaction in a closed settlement period, with a settlement ID, deposit date and every fee line. This is the accounting document.</li>
+      <li><strong>Date range report</strong> — the same transactions grouped by the order date range you choose, which is what you want for a monthly P&amp;L that matches your calendar.</li>
+    </ul>
+    <p>Amazon also offers a <strong>Summary</strong> view, which is a single page of totals by category. Useful for a quick check, useless for finding which SKU is losing money.</p>
+
+    <h2 id="structure">2. How a settlement is structured</h2>
+    <p>Each row is one transaction line, and the columns follow a consistent pattern:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Field</th><th>What it holds</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>settlement-id</td><td>The group of transactions that funds one deposit. Deposits usually run every two weeks.</td></tr>
+          <tr><td>settlement-start-date / end-date</td><td>The period the transactions fall in</td></tr>
+          <tr><td>deposit-date</td><td>When the money reaches your bank — this is the date your accountant cares about for cash</td></tr>
+          <tr><td>total-amount</td><td>The settlement total, repeated on every row of that settlement — never sum this column</td></tr>
+          <tr><td>order-id / adjustment-id</td><td>The order, or the ID of a non-order adjustment (reimbursement, fee correction)</td></tr>
+          <tr><td>sku / asin / quantity</td><td>What the line relates to</td></tr>
+          <tr><td>amount-type</td><td>The broad bucket: ItemPrice, ItemFees, Promotion, Other, Cost of Advertising</td></tr>
+          <tr><td>amount-description</td><td>The specific line: Principal, Commission, FBAPerUnitFulfillmentFee, and so on</td></tr>
+          <tr><td>amount</td><td>Positive adds to your payout, negative deducts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The one habit to build immediately: <strong>filter on <code>amount-description</code> and sum <code>amount</code></strong>. That single pivot answers almost every question about a fee.</p>
+
+    <h2 id="lines">3. The lines that matter</h2>
+    <p>Names differ slightly between report versions and marketplaces, so search for the word rather than the exact string. These are the ones worth knowing:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Description</th><th>What it is</th><th class="num">Sign</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Principal</td><td>The item price the customer paid</td><td class="num">+</td></tr>
+          <tr><td>Shipping</td><td>Shipping charged to the customer</td><td class="num">+</td></tr>
+          <tr><td>GiftWrap</td><td>Gift wrap charged</td><td class="num">+</td></tr>
+          <tr><td>Tax</td><td>Sales tax collected — a pass-through, not your revenue</td><td class="num">+</td></tr>
+          <tr><td>Commission</td><td>The referral fee</td><td class="num">−</td></tr>
+          <tr><td>FBAPerUnitFulfillmentFee</td><td>The per-unit FBA fulfillment fee (including the fuel and logistics surcharge)</td><td class="num">−</td></tr>
+          <tr><td>ShippingChargeback</td><td>Shipping cost deducted on seller-fulfilled orders</td><td class="num">−</td></tr>
+          <tr><td>RefundCommission</td><td>The refund administration fee kept when you refund an order</td><td class="num">−</td></tr>
+          <tr><td>ReturnsProcessingFee</td><td>The per-return processing fee on categories and volumes above the threshold</td><td class="num">−</td></tr>
+          <tr><td>StorageFee / FBAMonthlyStorageFee</td><td>Monthly inventory storage, including Q4 peak rates</td><td class="num">−</td></tr>
+          <tr><td>AgedInventorySurcharge</td><td>The long-term storage surcharge from day 181</td><td class="num">−</td></tr>
+          <tr><td>StorageUtilizationSurcharge</td><td>Charged when you hold more than about 22 weeks of supply</td><td class="num">−</td></tr>
+          <tr><td>FBAInboundPlacementFee</td><td>Placement fee when you do not split shipments across fulfillment centres</td><td class="num">−</td></tr>
+          <tr><td>LowInventoryLevelFee</td><td>Per unit shipped while days of supply are under 28</td><td class="num">−</td></tr>
+          <tr><td>Subscription</td><td>The $39.99 Professional selling plan</td><td class="num">−</td></tr>
+          <tr><td>Cost of Advertising</td><td>Ad spend, where Amazon deducts it rather than invoicing</td><td class="num">−</td></tr>
+          <tr><td>RemovalFee / DisposalFee</td><td>Removing or destroying inventory</td><td class="num">−</td></tr>
+          <tr><td>Reimbursement</td><td>A credit for lost or damaged inventory, or a fee correction</td><td class="num">+</td></tr>
+          <tr><td>Adjustment</td><td>A catch-all for corrections — always investigate these</td><td class="num">±</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong class="callout-title">The tax line is not yours</strong>
+      <p>In most US states Amazon is the marketplace facilitator and collects and remits sales tax itself. The <code>Tax</code> amount appears in the report for completeness, but it is neither revenue nor a cost. Exclude it from margin calculations or every percentage you compute will be understated.</p>
+    </div>
+
+    <h2 id="map">4. Mapping fees to your margin model</h2>
+    <p>The calculator's fields, in settlement-report terms:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Calculator field</th><th>Report line</th><th>How to check it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Selling price</td><td>Principal + Shipping + GiftWrap</td><td>Average per unit, not per order</td></tr>
+          <tr><td>Referral fee rate</td><td>Commission ÷ (Principal + Shipping + GiftWrap)</td><td>Should land on your category rate; if it is off by more than 0.2 points, check the category</td></tr>
+          <tr><td>FBA fulfillment fee</td><td>FBAPerUnitFulfillmentFee ÷ units</td><td>Compare with the rate card for your size tier; watch peak months</td></tr>
+          <tr><td>Storage + ad spend</td><td>StorageFee + advertising ÷ units</td><td>Use a quarterly average, not one month</td></tr>
+          <tr><td>Landed cost</td><td>Not in the report</td><td>From your supplier and freight invoices, divided by sellable units</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Do this once for your top five SKUs and you will know whether your model is honest. A typical finding: the effective referral rate is slightly higher than the category rate because a discount code or a partial refund changed the base, and the effective fulfillment fee is higher than the rate card because peak rates and the fuel surcharge were not in the model.</p>
+
+    <h2 id="gaps">5. Why your model and the report disagree</h2>
+    <p>Small differences are normal; systematic ones are mistakes. These are the usual causes:</p>
+    <ul>
+      <li><strong>Timing.</strong> A settlement covers two weeks and lands in the next month. Revenue by order date and cash by deposit date will never match exactly.</li>
+      <li><strong>Refunds land later than the sale.</strong> The refund administration fee appears in the period the refund was issued, which may be a different month from the sale.</li>
+      <li><strong>Ad spend is invoiced separately on some accounts</strong>, so it does not appear in the settlement at all. Pull it from the advertising console and reconcile separately.</li>
+      <li><strong>Reimbursements offset losses.</strong> A lost-inventory reimbursement adds a positive line that makes a bad month look better than it was.</li>
+      <li><strong>Promotions.</strong> Coupons, subscribe-and-save discounts and lightning deals show as <code>Promotion</code> lines, which reduce revenue without reducing the referral fee base the way you might expect.</li>
+      <li><strong>Units, not orders.</strong> A two-unit order carries two fulfillment fees. Dividing fees by order count overstates the per-unit cost by half on those orders.</li>
+    </ul>
+
+    <h2 id="close">6. A 30-minute monthly close</h2>
+    <ol>
+      <li><strong>Download the date range report</strong> for the calendar month and the settlement statements that closed in it.</li>
+      <li><strong>Pivot by amount-description</strong> and total the amount column. Check the grand total against the deposits in your bank feed.</li>
+      <li><strong>Compute four ratios</strong>: effective referral rate, fulfillment per unit, storage per unit, and ad spend as a percentage of revenue. Compare with last month.</li>
+      <li><strong>Sort SKUs by net contribution</strong>. Anything negative for two months in a row gets a decision: reprice, renegotiate cost, or discontinue.</li>
+      <li><strong>Scan for Adjustment and Chargeback lines</strong>. These are the ones that quietly cost money.</li>
+      <li><strong>Update the landed cost</strong> in your pricing sheet if freight or duty changed, and re-run the <a href="../index.html">calculator</a> for your top SKUs.</li>
+    </ol>
+
+    <div class="callout tip">
+      <strong class="callout-title">Keep the CSVs</strong>
+      <p>Amazon's report availability has a limited history in some views. Save each month's file locally; a year of settlement CSVs is the cheapest audit trail you will ever have, and it makes any reimbursement claim or tax question answerable in minutes.</p>
+    </div>
+
+    <div class="next-read">
+      Next: <a href="fba-fee-changes-2026.html">Amazon US Fee Changes in 2026</a> — what moved this year and what it did to a typical margin.
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Calculator</a>
+      <a href="index.html">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </div>
+    <p>Amazon Margin Calc — free margin tools for Amazon sellers.</p>
+    <p class="disclaimer">
+      Amazon, Fulfillment by Amazon and related marks are trademarks of Amazon.com, Inc. Report field names and fee amounts vary by account and marketplace; confirm details in Seller Central. Nothing on this site is financial, tax or legal advice.
+    </p>
+    <p>© 2026 Amazon Margin Calc.</p>
+  </div>
+</footer>
+
+</body>
+</html>
