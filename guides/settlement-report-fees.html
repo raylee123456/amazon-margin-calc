@@ -26,7 +26,7 @@
   "headline": "Reading Your Amazon Settlement Report Line by Line",
   "description": "Where each Amazon fee appears, which lines reduce payout, and how to reconcile the settlement report with your margin model.",
   "inLanguage": "en",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-21",
   "author": { "@type": "Organization", "name": "Amazon Margin Calc" },
   "publisher": { "@type": "Organization", "name": "Amazon Margin Calc" },
   "mainEntityOfPage": "https://raylee123456.github.io/amazon-margin-calc/guides/settlement-report-fees.html"
@@ -53,7 +53,7 @@
     <span class="eyebrow">Accounting</span>
     <h1>Reading Your Settlement Report Line by Line</h1>
     <p class="lede">Every number in your margin model exists somewhere in this report. Once you know which line to look at, the monthly close takes half an hour instead of a weekend.</p>
-    <p class="meta-line">Updated 17 December 2026 · 9 min read</p>
+    <p class="meta-line">Updated 21 December 2026 · 9 min read</p>
   </div>
 
   <article class="content">
@@ -122,11 +122,11 @@
           <tr><td>ShippingChargeback</td><td>Shipping cost deducted on seller-fulfilled orders</td><td class="num">−</td></tr>
           <tr><td>RefundCommission</td><td>The refund administration fee kept when you refund an order</td><td class="num">−</td></tr>
           <tr><td>ReturnsProcessingFee</td><td>The per-return processing fee on categories and volumes above the threshold</td><td class="num">−</td></tr>
-          <tr><td>StorageFee / FBAMonthlyStorageFee</td><td>Monthly inventory storage, including Q4 peak rates</td><td class="num">−</td></tr>
-          <tr><td>AgedInventorySurcharge</td><td>The long-term storage surcharge from day 181</td><td class="num">−</td></tr>
-          <tr><td>StorageUtilizationSurcharge</td><td>Charged when you hold more than about 22 weeks of supply</td><td class="num">−</td></tr>
+          <tr><td>StorageFee / FBAMonthlyStorageFee</td><td>Monthly inventory storage, including Q4 peak rates. From 1 February 2027 this becomes the unified age-based monthly storage fee (standard size: $0.78 up to 180 days, $2.78 for 181–270 days, $6.68 for 271–365 days off-peak)</td><td class="num">−</td></tr>
+          <tr><td>AgedInventorySurcharge</td><td>The long-term storage surcharge from day 181 (until 31 January 2027; folded into the unified storage fee from 1 February 2027)</td><td class="num">−</td></tr>
+          <tr><td>StorageUtilizationSurcharge</td><td>Charged when you hold more than about 22 weeks of supply (eliminated on 1 February 2027)</td><td class="num">−</td></tr>
           <tr><td>FBAInboundPlacementFee</td><td>Placement fee when you do not split shipments across fulfillment centres</td><td class="num">−</td></tr>
-          <tr><td>LowInventoryLevelFee</td><td>Per unit shipped while days of supply are under 28</td><td class="num">−</td></tr>
+          <tr><td>LowInventoryLevelFee</td><td>Per unit shipped while days of supply are under 28. From 1 February 2027, charged only when both the 28-day before and 28-day after shipment measures are under 28 days</td><td class="num">−</td></tr>
           <tr><td>Subscription</td><td>The $39.99 Professional selling plan</td><td class="num">−</td></tr>
           <tr><td>Cost of Advertising</td><td>Ad spend, where Amazon deducts it rather than invoicing</td><td class="num">−</td></tr>
           <tr><td>RemovalFee / DisposalFee</td><td>Removing or destroying inventory</td><td class="num">−</td></tr>
@@ -134,6 +134,11 @@
           <tr><td>Adjustment</td><td>A catch-all for corrections — always investigate these</td><td class="num">±</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="callout">
+      <strong class="callout-title">Two storage lines disappear in February 2027</strong>
+      <p>Amazon announced on 5 November 2026 that from 1 February 2027 the aged inventory surcharge and the storage utilization surcharge are removed as separate charges. Monthly storage and aged inventory are combined into one age-based monthly storage fee under <code>StorageFee / FBAMonthlyStorageFee</code>. Statements for January 2027 and earlier still show the old lines; from February 2027 do not model them separately.</p>
     </div>
 
     <div class="callout">
@@ -188,7 +193,7 @@
     </div>
 
     <div class="next-read">
-      Next: <a href="fba-fee-changes-2026.html">Amazon US Fee Changes in 2026</a> — what moved this year and what it did to a typical margin.
+      Next: <a href="fba-fee-changes-2026.html">Amazon US Fee Changes in 2026–2027</a> — what moved this year, the 2027 rate card from 15 January 2027, and what it does to a typical margin.
     </div>
 
   </article>
